@@ -6,18 +6,18 @@
     display: none;
 }
 
-@keyframes shadowPulse {
-    0%, 100% { box-shadow: 0 0 10px rgba(0, 212, 255, 0.1); opacity: 0.55; }
-    50%       { box-shadow: 0 0 30px rgba(0, 212, 255, 0.35); opacity: 0.85; }
+@keyframes waitPulse {
+    0%, 100% { opacity: 0.4; }
+    50%       { opacity: 0.7; }
 }
 
 .step2 .computer .design-circle-shadow {
     width: 220px;
     height: 220px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(0, 212, 255, 0.04) 0%, rgba(0, 0, 0, 0.5) 100%);
-    border: 3px solid rgba(0, 212, 255, 0.15);
-    animation: shadowPulse 1.4s ease-in-out infinite;
+    background: var(--surface);
+    border: 2px dashed var(--border);
+    animation: waitPulse 1.5s ease-in-out infinite;
 }
 
 .step2 .play-again {
@@ -25,48 +25,48 @@
 }
 
 .step2 .play-again h2 {
-    font-size: 38px;
-    font-weight: 900;
+    font-size: 32px;
+    font-weight: 700;
     margin-bottom: 20px;
-    letter-spacing: 3px;
+    letter-spacing: 2px;
 }
 
 .step2 .play-again h2.lose {
     display: none;
-    color: var(--neon-lose);
-    text-shadow: 0 0 15px var(--neon-lose), 0 0 35px rgba(255, 49, 49, 0.5);
+    color: var(--lose);
 }
 
 .step2 .play-again h2.win {
     display: none;
-    color: var(--neon-win);
-    text-shadow: 0 0 15px var(--neon-win), 0 0 35px rgba(57, 255, 20, 0.5);
+    color: var(--win);
 }
 
 .step2 .play-again .btn-play {
     width: 215px;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 12px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 3px;
     text-transform: uppercase;
-    color: var(--neon-paper);
-    padding: 15px 0;
-    border-radius: 8px;
-    border: 1px solid var(--neon-paper);
-    background: transparent;
+    color: var(--text-primary);
+    padding: 14px 0;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: var(--surface);
     cursor: pointer;
     display: none;
-    transition: all 0.3s ease;
-    box-shadow: 0 0 12px rgba(0, 212, 255, 0.25), inset 0 0 12px rgba(0, 212, 255, 0.04);
+    transition: all 0.2s ease;
 }
 
 .step2 .play-again .btn-play:hover {
-    background: rgba(0, 212, 255, 0.1);
-    box-shadow: 0 0 28px rgba(0, 212, 255, 0.6), inset 0 0 15px rgba(0, 212, 255, 0.08);
-    text-shadow: 0 0 10px var(--neon-paper);
-    transform: scale(1.04);
+    background: var(--surface-hover);
+    border-color: var(--border-hover);
 }
+
+
+/*================
+   Media queries
+=================*/
 
 @media screen and (max-width: 1030px) {
     .step2 .play-again { order: 1; margin: 30px 100% 0; }
