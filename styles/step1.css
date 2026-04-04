@@ -13,8 +13,8 @@
     transform: translate(-50%, -50%);
     width: 300px; height: 280px;
     background: url('/images/bg-triangle.svg') no-repeat center / contain;
-    opacity: 0.18;
-    filter: hue-rotate(160deg) saturate(5) brightness(2);
+    opacity: 0.05;
+    filter: invert(1);
     pointer-events: none;
 }
 
@@ -22,53 +22,51 @@
     width: 60px;
     position: relative;
     z-index: 1;
-    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.5));
+    filter: brightness(0.9);
 }
 
 .game .step1 .design-circle {
     width: 190px;
     height: 190px;
-    background: var(--bg-card);
+    background: var(--surface);
     border-radius: 50%;
+
     display: flex;
     justify-content: center;
     align-items: center;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     cursor: pointer;
     position: relative;
     z-index: 1;
-    animation: neonPulse 3s ease-in-out infinite;
 }
 
 .game .step1 .design-circle.rock:hover {
-    transform: scale(1.1) translateY(-6px);
-    box-shadow:
-        0 0 25px var(--neon-rock),
-        0 0 55px rgba(255, 45, 120, 0.65),
-        0 0 95px rgba(255, 45, 120, 0.3),
-        inset 0 0 20px rgba(255, 45, 120, 0.15);
+    transform: translateY(-5px);
+    background: var(--surface-hover);
+    box-shadow: 0 8px 24px rgba(194, 117, 96, 0.15), 0 0 0 1px var(--rock);
 }
 
 .game .step1 .design-circle.paper:hover {
-    transform: scale(1.1) translateY(-6px);
-    box-shadow:
-        0 0 25px var(--neon-paper),
-        0 0 55px rgba(0, 212, 255, 0.65),
-        0 0 95px rgba(0, 212, 255, 0.3),
-        inset 0 0 20px rgba(0, 212, 255, 0.15);
+    transform: translateY(-5px);
+    background: var(--surface-hover);
+    box-shadow: 0 8px 24px rgba(107, 158, 143, 0.15), 0 0 0 1px var(--paper);
 }
 
 .game .step1 .design-circle.scissors:hover {
-    transform: scale(1.1) translateY(-6px);
-    box-shadow:
-        0 0 25px var(--neon-scissors),
-        0 0 55px rgba(245, 230, 66, 0.65),
-        0 0 95px rgba(245, 230, 66, 0.3),
-        inset 0 0 20px rgba(245, 230, 66, 0.15);
+    transform: translateY(-5px);
+    background: var(--surface-hover);
+    box-shadow: 0 8px 24px rgba(196, 160, 78, 0.15), 0 0 0 1px var(--scissors);
 }
 
 .game .step1 .paper { margin-right: 70px; }
+
 .game .step1 .rock { margin: 30px auto 0; }
+
+
+/*================
+   Media queries
+=================*/
 
 @media screen and (max-width: 615px) {
     .game .step1 .design-circle { width: 160px; height: 160px; }
