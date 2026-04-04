@@ -2,57 +2,78 @@
    STEP 1
 ===========*/
 
-/* .step1{
-    display: none;
-} */
-
 .game .step1 {
-    background: url(/images/bg-triangle.svg) no-repeat center;
+    position: relative;
 }
 
-.game .step1 img{
+.game .step1::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px; height: 280px;
+    background: url('/images/bg-triangle.svg') no-repeat center / contain;
+    opacity: 0.18;
+    filter: hue-rotate(160deg) saturate(5) brightness(2);
+    pointer-events: none;
+}
+
+.game .step1 img {
     width: 60px;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.5));
 }
 
-.game .step1 .design-circle{
+.game .step1 .design-circle {
     width: 190px;
     height: 190px;
-    background: white;
+    background: var(--bg-card);
     border-radius: 50%;
-    
     display: flex;
     justify-content: center;
     align-items: center;
-
-    transition: .3s ease-in-out;
-
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
     cursor: pointer;
+    position: relative;
+    z-index: 1;
+    animation: neonPulse 3s ease-in-out infinite;
 }
 
-.game .step1 .paper {margin-right: 70px;}
+.game .step1 .design-circle.rock:hover {
+    transform: scale(1.1) translateY(-6px);
+    box-shadow:
+        0 0 25px var(--neon-rock),
+        0 0 55px rgba(255, 45, 120, 0.65),
+        0 0 95px rgba(255, 45, 120, 0.3),
+        inset 0 0 20px rgba(255, 45, 120, 0.15);
+}
 
-.game .step1 .rock { margin: 30px auto 0;}
+.game .step1 .design-circle.paper:hover {
+    transform: scale(1.1) translateY(-6px);
+    box-shadow:
+        0 0 25px var(--neon-paper),
+        0 0 55px rgba(0, 212, 255, 0.65),
+        0 0 95px rgba(0, 212, 255, 0.3),
+        inset 0 0 20px rgba(0, 212, 255, 0.15);
+}
 
+.game .step1 .design-circle.scissors:hover {
+    transform: scale(1.1) translateY(-6px);
+    box-shadow:
+        0 0 25px var(--neon-scissors),
+        0 0 55px rgba(245, 230, 66, 0.65),
+        0 0 95px rgba(245, 230, 66, 0.3),
+        inset 0 0 20px rgba(245, 230, 66, 0.15);
+}
 
-/*================
-   Media queries
-=================*/
+.game .step1 .paper { margin-right: 70px; }
+.game .step1 .rock { margin: 30px auto 0; }
 
 @media screen and (max-width: 615px) {
-
-    .game .step1 .design-circle {
-        width: 160px;  
-        height: 160px;
-    }
-
+    .game .step1 .design-circle { width: 160px; height: 160px; }
 }
 
 @media screen and (max-width: 440px) {
-
-    .game .step1 .design-circle {
-        width: 150px;  
-        height: 150px;
-    }
- 
+    .game .step1 .design-circle { width: 150px; height: 150px; }
 }
-
